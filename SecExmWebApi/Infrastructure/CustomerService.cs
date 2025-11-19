@@ -18,7 +18,7 @@ public class CustomerService(AppDbContext context):ICustomerService
     {
         try
         {
-            using var conn = context.GetConnection();
+            using var conn = context.Connection();
             conn.Open();
             string query = @"select * from customers";
             var customers = await conn.QueryAsync<Customer>(query);
@@ -34,7 +34,7 @@ public class CustomerService(AppDbContext context):ICustomerService
     {
         try
         {
-            using var  conn = context.GetConnection();
+            using var  conn = context.Connection();
             conn.Open();
             string query = @"select * from customers where Id = @Id";
             var customer = await conn.QueryFirstOrDefaultAsync<Customer>(query, new { Id = id });
@@ -52,7 +52,7 @@ public class CustomerService(AppDbContext context):ICustomerService
     {
         try
         {
-            using var conn = context.GetConnection();
+            using var conn = context.Connection();
             conn.Open();
             var fullPath = await SaveFileAsync(customerDto.ProfilePicture);
             Console.WriteLine(fullPath);
@@ -82,7 +82,7 @@ public class CustomerService(AppDbContext context):ICustomerService
            
            var customerId = await conn.ExecuteScalarAsync<int>(insertCustomerQuery, customer);
            customer.Id = customerId;
-           customer.ProfilePicture = customerFile;
+           customer.Avatar = customerFile;
            return customerId==0 ? new Response<string>(HttpStatusCode.InternalServerError,"Internal Server Error!")
                : new Response<string>(HttpStatusCode.OK, "Successfully Created Customer!") ;
         }
@@ -96,7 +96,7 @@ public class CustomerService(AppDbContext context):ICustomerService
     {
         try
         {
-            using var conn = context.GetConnection();
+            using var conn = context.Connection();
             conn.Open();
             string query="update customers set Name = @Name,Email = @Email,ProfilePicture = @ProfilePicture where Id = @Id";
             var customerId = await conn.ExecuteScalarAsync<int>(query, customer);
@@ -114,7 +114,7 @@ public class CustomerService(AppDbContext context):ICustomerService
     {
         try
         {
-            using var conn=context.GetConnection();
+            using var conn=context.Connection();
             conn.Open();
             string query = @"delete from customers where Id = @Id";
             var customer=await conn.ExecuteAsync(query, new { Id = id });

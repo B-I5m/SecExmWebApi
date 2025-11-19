@@ -12,7 +12,7 @@ public class CustomerFileService(AppDbContext context):ICustomerFileService
     {
         try
         {
-            using var conn = context.GetConnection();
+            using var conn = context.Connection();
             conn.Open();
             string query = "SELECT * FROM customerfiles";
             var files = await conn.QueryAsync<CustomerFile>(query);
@@ -30,7 +30,7 @@ public class CustomerFileService(AppDbContext context):ICustomerFileService
     {
         try
         {
-            using var conn = context.GetConnection();
+            using var conn = context.Connection();
             conn.Open();
             string query = "SELECT * FROM customerfiles WHERE id = @id";
             var customerFile = await conn.QueryFirstOrDefaultAsync<CustomerFile>(query, new { id });
@@ -60,7 +60,7 @@ public class CustomerFileService(AppDbContext context):ICustomerFileService
             
             await using var stream=new FileStream(path, FileMode.CreateNew);
             await file.CopyToAsync(stream);
-            using var conn = context.GetConnection();
+            using var conn = context.Connection();
             conn.Open();
             var dbFile = new CustomerFile
             {

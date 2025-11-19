@@ -16,7 +16,7 @@ public class AccountService(AppDbContext context):IAccountService
     {
         try
         {
-            using var conn = context.GetConnection();
+            using var conn = context.Connection();
             conn.Open();
             string query = "select * from accounts";
             var accounts = await conn.QueryAsync<Account>(query);
@@ -33,7 +33,7 @@ public class AccountService(AppDbContext context):IAccountService
     {
         try
         {
-            using var conn = context.GetConnection();
+            using var conn = context.Connection();
             conn.Open();
             string query = "select * from accounts where id = @id";
             var account = await conn.QueryFirstOrDefaultAsync<Account>(query, new { id });
@@ -56,7 +56,7 @@ public class AccountService(AppDbContext context):IAccountService
     {
         try
         {
-            using var conn = context.GetConnection();
+            using var conn = context.Connection();
             conn.Open();
           const  string query=@"insert into accounts (accountnumber,accounttype,balance,customerid) 
                            values (@accountnumber,@accounttype,@balance,@customerid)";
@@ -75,7 +75,7 @@ public class AccountService(AppDbContext context):IAccountService
     {
         try
         {
-            using var conn = context.GetConnection();
+            using var conn = context.Connection();
             conn.Open();
             string query="update accounts set accounttype=@accounttype,balance=@balance,customerid=@customerid";
             var result = await conn.ExecuteAsync(query, Account);
@@ -93,7 +93,7 @@ public class AccountService(AppDbContext context):IAccountService
     {
         try
         {
-            using var conn = context.GetConnection();
+            using var conn = context.Connection();
             conn.Open();
             string query = "delete from accounts where id = @id";
             var result = await conn.ExecuteAsync(query, new { id });
