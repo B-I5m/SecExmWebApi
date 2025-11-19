@@ -1,0 +1,6 @@
+@SecExmWebApi_HostAddress = http://localhost:5234
+
+GET {{SecExmWebApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
